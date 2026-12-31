@@ -4,7 +4,9 @@ const SKIP = Symbol("skip")
 const STOP = Symbol("stop")
 
 function traverse(context, node, visitor) {
-  let allVisitorKeys = context.getSourceCode().visitorKeys
+  // ESLint 10 removed `getSourceCode()`, versions before 8.40 don't have `sourceCode`
+  let sourceCode = context.sourceCode || context.getSourceCode()
+  let allVisitorKeys = sourceCode.visitorKeys
   let queue = []
 
   queue.push({
